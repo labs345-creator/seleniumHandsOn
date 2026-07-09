@@ -8,6 +8,7 @@ import testBase.testBaseClass;
 public class homePageTest extends testBaseClass {
    @Test
     void addProducts(){
+       driver.get("https://rahulshettyacademy.com/seleniumPractise/#/");
         homePage hm = new homePage(driver);
         hm.addProductInCart("Cucumber - 1 Kg", 2);
         String status = hm.returnStatus();

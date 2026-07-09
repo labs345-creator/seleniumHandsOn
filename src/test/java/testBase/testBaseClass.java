@@ -7,44 +7,48 @@ import org.openqa.selenium.chrome.ChromeOptions;
 import org.openqa.selenium.edge.EdgeDriver;
 import org.openqa.selenium.edge.EdgeOptions;
 import org.openqa.selenium.remote.RemoteWebDriver;
-import org.testng.annotations.AfterClass;
-import org.testng.annotations.BeforeClass;
-import org.testng.annotations.Parameters;
+import org.testng.annotations.*;
 
+import java.io.FileNotFoundException;
+import java.io.FileReader;
+import java.io.IOException;
 import java.net.MalformedURLException;
 import java.net.URL;
+import java.time.Duration;
+import java.util.Properties;
 
 public class testBaseClass {
-public static WebDriver driver;
-
+public WebDriver driver;
+public Properties p;
 
 @BeforeClass
 @Parameters({"browser"})
-    void setUp(String browser) throws MalformedURLException {
+    void setUp(String browser) throws IOException {
 
     if(browser.equalsIgnoreCase("chrome")){
         ChromeOptions options = new ChromeOptions();
-        options.addArguments("--headless");
-        options.addArguments("--no-sandbox");
-        options.addArguments("--disable-dev-shm-usage");
-        options.addArguments("--window-size=1920,1080");
+    //    options.addArguments("--headless");
         driver = new ChromeDriver(options);
+        driver.manage().window().maximize();
+        driver.manage().deleteAllCookies();
+        driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(10));
 
     }
 
 else if(browser.equalsIgnoreCase("edge")){
         EdgeOptions options = new EdgeOptions();
-        options.addArguments("--headless");
-        options.addArguments("--no-sandbox");
-        options.addArguments("--disable-dev-shm-usage");
-        options.addArguments("--window-size=1920,1080");
+     //  options.addArguments("--headless");
         driver = new EdgeDriver(options);
+        driver.manage().window().maximize();
+        driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(10));
     }
 else{
     System.out.println("invalid browser");
     }
-
-    driver.get("https://rahulshettyacademy.com/seleniumPractise/#/");
+FileReader fr = new FileReader("C:\\Users\\HP\\Desktop\\MyE2EAzureProject\\config.properties");
+p = new Properties();
+p.load(fr);
+  //  driver.get("https://rahulshettyacademy.com/seleniumPractise/#/");
 
     }
 @AfterClass
